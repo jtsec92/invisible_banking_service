@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invisible Banking Service</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Pages -->
+        <div id="auth-container" class="container">
+            <div class="auth-box">
+                <h1>Invisible Banking</h1>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <div id="login-error" class="error-message"></div>
+                    <a href="#" id="forgot-password-link" class="forgot-password-link">Forgot Password?</a>
+                </form>
+
+                <!-- Forgot Password Form -->
+                <form id="forgot-password-form" class="auth-form hidden">
+                    <p class="form-description">Enter your email address and we'll send you a link to reset your password.</p>
+                    <div class="form-group">
+                        <label for="forgot-email">Email</label>
+                        <input type="email" id="forgot-email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                    <div id="forgot-password-message" class="message"></div>
+                    <a href="#" id="back-to-login-link" class="back-link">Back to Login</a>
+                </form>
+
+                <!-- Reset Password Form -->
+                <form id="reset-password-form" class="auth-form hidden">
+                    <p class="form-description">Enter your new password below.</p>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" required minlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-new-password">Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Reset Password</button>
+                    <div id="reset-password-message" class="message"></div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-first-name">First Name</label>
+                        <input type="text" id="signup-first-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-last-name">Last Name</label>
+                        <input type="text" id="signup-last-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required minlength="8">
+                        <small>Min 8 chars, uppercase, lowercase, number, special char</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <div id="signup-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard-container" class="container hidden">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <h1>Invisible Banking</h1>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="dashboard-nav">
+                <button class="nav-btn active" data-section="accounts">Accounts</button>
+                <button class="nav-btn" data-section="transactions">Transactions</button>
+                <button class="nav-btn" data-section="transfer">Transfer</button>
+                <button class="nav-btn" data-section="cards">Cards</button>
+                <button class="nav-btn" data-section="statements">Statements</button>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Accounts Section -->
+                <section id="accounts-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Your Accounts</h2>
+                        <div class="section-actions">
+                            <button id="new-account-btn" class="btn btn-primary">+ New Account</button>
+                            <button id="link-external-btn" class="btn btn-primary">+ Link External Account</button>
+                        </div>
+                    </div>
+                    <div id="accounts-list" class="accounts-grid"></div>
+                    <div id="external-accounts-list" class="external-accounts-list"></div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions-section" class="dashboard-section hidden">
+                    <div class="section-header">
+                        <h2>Transactions</h2>
+                        <div class="transaction-actions">
+                            <select id="transaction-account-select" class="select-input">
+                                <option value="">Select Account</option>
+                            </select>
+                            <button id="deposit-btn" class="btn btn-success">Deposit</button>
+                            <button id="withdraw-btn" class="btn btn-warning">Withdraw</button>
+                        </div>
+                    </div>
+                    <div id="transactions-list" class="transactions-table"></div>
+                </section>
+
+                <!-- Transfer Section -->
+                <section id="transfer-section" class="dashboard-section hidden">
+                    <h2>Money Transfer</h2>
+                    <form id="transfer-form" class="transfer-form">
+                        <div class="form-group">
+                            <label for="transfer-from">From Account</label>
+                            <select id="transfer-from" class="select-input" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer-to">To Account</label>
+                            <select id="transfer-to" class="select-input" required>
+                                <option value="">Select Account</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer-amount">Amount</label>
+                            <input type="number" id="transfer-amount" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="transfer-description">Description (optional)</label>
+                            <input type="text" id="transfer-description" placeholder="Payment description">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Transfer Money</button>
+                        <div id="transfer-message" class="message"></div>
+                    </form>
+                </section>
+
+                <!-- Cards Section -->
+                <section id="cards-section" class="dashboard-section hidden">
+                    <div class="section-header">
+                        <h2>Your Cards</h2>
+                        <button id="new-card-btn" class="btn btn-primary">+ Request Card</button>
+                    </div>
+                    <div id="cards-list" class="cards-grid"></div>
+                </section>
+
+                <!-- Statements Section -->
+                <section id="statements-section" class="dashboard-section hidden">
+                    <div class="section-header">
+                        <h2>Statements</h2>
+                        <button id="generate-statement-btn" class="btn btn-primary">Generate Statement</button>
+                    </div>
+                    <div class="statement-controls">
+                        <select id="statement-account-select" class="select-input">
+                            <option value="">Select Account</option>
+                        </select>
+                    </div>
+                    <div id="statements-list" class="statements-list"></div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div id="modal-content" class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
